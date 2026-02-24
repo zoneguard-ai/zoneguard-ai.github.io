@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZoneGuard AI | Industrial Safety & Compliance Intelligence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-blue: #3b82f6;
+            --brand-dark: #0f172a;
+            --brand-grey: #1e293b;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #1e293b;
+            background-color: #f8fafc;
+            scroll-behavior: smooth;
+        }
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .hero-mesh {
+            background-color: #0f172a;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(30, 41, 59, 0.4) 0px, transparent 50%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .industrial-border {
+            border-left: 4px solid var(--brand-blue);
+        }
+        .feature-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .feature-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--brand-blue);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--brand-blue);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .clause-item {
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .clause-item:last-child {
+            border-bottom: none;
+        }
+        /* Modal Overlay */
+        #contactModal {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        #contactModal.active {
+            display: flex;
+            opacity: 1;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="fixed inset-0 z-[100] items-center justify-center p-6 bg-slate-900/80 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden transform transition-all scale-95 opacity-0 active-modal-anim">
+            <div class="p-8 text-center">
+                <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.827-1.233L3 20l1.326-3.954A8.967 8.967 0 013 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+                </div>
+                <h3 class="text-2xl font-black text-slate-900 uppercase tracking-tighter mb-2">Connect with Support</h3>
+                <p class="text-slate-600 mb-8">Pilot deployments require technical vetting. Please contact our agents for onboarding support.</p>
+                <div class="space-y-3">
+                    <button onclick="closeModal()" class="w-full py-4 bg-slate-900 text-white rounded-xl font-bold uppercase tracking-widest hover:bg-blue-600 transition-all">
+                        Acknowledge
+                    </button>
+                    <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">ZoneGuard Support Operations</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header/Nav -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-xl border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="relative w-8 h-8 bg-slate-900 rounded flex items-center justify-center overflow-hidden">
+                    <div class="absolute inset-0 bg-blue-600 opacity-20 animate-pulse"></div>
+                    <span class="text-white font-black text-lg">Z</span>
+                </div>
+                <span class="text-xl font-extrabold tracking-tighter text-slate-900 uppercase">ZONEGUARD<span class="text-blue-600">AI</span></span>
+            </div>
+            <div class="hidden md:flex gap-10 text-sm font-semibold text-slate-500">
+                <a href="#overview" class="nav-link hover:text-slate-900">The Problem</a>
+                <a href="#capabilities" class="nav-link hover:text-slate-900">Intelligence</a>
+                <a href="#requirements" class="nav-link hover:text-slate-900">Architecture</a>
+                <a href="#governance" class="nav-link hover:text-slate-900">Governance</a>
+            </div>
+            <button onclick="openModal()" class="group relative px-6 py-2.5 font-bold text-sm bg-slate-900 text-white rounded-full transition-all hover:bg-blue-600">
+                Request Pilot
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-mesh text-white pt-32 pb-40 px-6 relative overflow-hidden">
+        <div class="absolute top-20 right-[-10%] w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[120px]"></div>
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-white/5 border border-white/10 rounded-full text-[11px] font-bold tracking-[0.2em] text-blue-400 mb-8 uppercase">
+                <span class="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></span> Enterprise Deployment
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-16 items-start">
+                <div>
+                    <h1 class="text-6xl md:text-7xl font-extrabold mb-6 tracking-tight leading-[1.1]">
+                        ZoneGuard <span class="text-blue-500">AI</span>
+                    </h1>
+                    <p class="text-2xl text-slate-200 font-medium mb-8 leading-relaxed max-w-lg">
+                        Industrial-Grade Safety & Compliance Intelligence Platform
+                    </p>
+                    <p class="text-lg text-slate-400 mb-10 leading-relaxed max-w-md italic border-l-2 border-blue-500 pl-4">
+                        "Your eyes on the floor when you're in the office."
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4 items-center">
+                        <button onclick="openModal()" class="px-8 py-4 bg-blue-600 hover:bg-blue-500 text-white rounded-lg font-bold transition-all shadow-lg shadow-blue-900/20 uppercase tracking-widest text-xs">
+                            Apply for Pilot Program
+                        </button>
+                        <a href="#governance" class="px-8 py-4 bg-white/5 hover:bg-white/10 text-white border border-white/10 rounded-lg font-bold transition-all uppercase tracking-widest text-xs">
+                            Privacy Clause
+                        </a>
+                    </div>
+
+                    <div class="mt-12 grid grid-cols-2 gap-8 border-t border-white/10 pt-10">
+                        <div>
+                            <div class="text-blue-400 font-bold text-xl mb-1 uppercase tracking-tighter">100% Local</div>
+                            <div class="text-xs text-slate-500 uppercase font-bold tracking-widest">No External Cloud Storage</div>
+                        </div>
+                        <div>
+                            <div class="text-blue-400 font-bold text-xl mb-1 uppercase tracking-tighter">Low Latency</div>
+                            <div class="text-xs text-slate-500 uppercase font-bold tracking-widest">Edge-Optimized Processing</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual Element -->
+                <div class="relative group">
+                    <div class="absolute inset-0 bg-blue-500/20 blur-[100px] rounded-full group-hover:bg-blue-500/30 transition-all"></div>
+                    <div class="relative glass-card p-8 rounded-2xl border border-white/10 overflow-hidden">
+                        <div class="flex items-center justify-between mb-8 border-b border-white/10 pb-4">
+                            <div class="flex gap-1.5">
+                                <div class="w-2 h-2 rounded-full bg-red-500/50"></div>
+                                <div class="w-2 h-2 rounded-full bg-yellow-500/50"></div>
+                                <div class="w-2 h-2 rounded-full bg-green-500/50"></div>
+                            </div>
+                            <span class="mono text-[10px] text-slate-500 tracking-widest uppercase">Encryption_State: Active</span>
+                        </div>
+                        <div class="space-y-6">
+                            <div class="flex items-center justify-between">
+                                <div class="w-2/3 h-2 bg-slate-700 rounded-full overflow-hidden">
+                                    <div class="w-[85%] h-full bg-blue-500"></div>
+                                </div>
+                                <span class="mono text-[10px] text-blue-400 uppercase">GPU_CORE_01: 85%</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-3">
+                                <div class="h-24 bg-white/5 rounded-lg border border-white/10 flex flex-col items-center justify-center relative">
+                                    <div class="absolute top-1 left-1 w-1 h-1 bg-green-500 rounded-full"></div>
+                                    <div class="w-8 h-8 rounded border border-blue-500/30 mb-2"></div>
+                                    <span class="text-[8px] mono text-slate-500 tracking-tighter">WAREHOUSE_A</span>
+                                </div>
+                                <div class="h-24 bg-white/5 rounded-lg border border-white/10 flex flex-col items-center justify-center relative">
+                                    <div class="absolute top-1 left-1 w-1 h-1 bg-green-500 rounded-full"></div>
+                                    <div class="w-8 h-8 rounded border border-blue-500/30 mb-2"></div>
+                                    <span class="text-[8px] mono text-slate-500 tracking-tighter">LOADING_DOCK_2</span>
+                                </div>
+                                <div class="h-24 bg-white/5 rounded-lg border border-white/10 flex flex-col items-center justify-center relative">
+                                    <div class="absolute top-1 left-1 w-1 h-1 bg-red-500 rounded-full"></div>
+                                    <div class="w-8 h-8 rounded border border-blue-500/30 mb-2"></div>
+                                    <span class="text-[8px] mono text-slate-500 tracking-tighter">SECURE_STORE</span>
+                                </div>
+                            </div>
+                            <div class="bg-blue-600/10 p-4 rounded-lg border border-blue-500/20">
+                                <div class="text-[10px] text-blue-400 font-bold uppercase mb-1 tracking-widest">Critical Alert Feed</div>
+                                <div class="text-xs text-slate-300">Unauthorized Zone Entry detected - Section B-12</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Overview Section -->
+    <section id="overview" class="py-32 px-6 bg-white">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-blue-600 font-bold tracking-[0.3em] uppercase text-xs mb-4 block">The Problem</span>
+                <h2 class="text-4xl font-extrabold text-slate-900 mb-8 uppercase tracking-tighter">Bridging the Supervision Gap</h2>
+                <p class="text-xl text-slate-600 leading-relaxed italic">
+                    "Managers can't be everywhere at once. Cameras see everything, but review nothing."
+                </p>
+                <p class="mt-6 text-lg text-slate-600 leading-relaxed">
+                    ZoneGuard AI is a dedicated platform for environments where <span class="text-slate-900 font-semibold underline decoration-blue-500 underline-offset-4">security and data sovereignty are paramount</span>. We combine industrial computer vision with local high-performance computing to deliver intelligence without the cloud.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="p-6 bg-slate-50 rounded-xl border border-slate-200 feature-card">
+                    <h4 class="font-bold text-slate-900 mb-2 text-lg uppercase tracking-tight">Privacy Focus</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed">No external streaming. No cloud storage. 100% on-premise infrastructure for maximum data security.</p>
+                </div>
+                <div class="p-6 bg-slate-50 rounded-xl border border-slate-200 feature-card">
+                    <h4 class="font-bold text-slate-900 mb-2 text-lg uppercase tracking-tight">Real-Time Detection</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed">Sub-second alert generation processed directly on local GPUs for immediate response.</p>
+                </div>
+                <div class="p-6 bg-slate-50 rounded-xl border border-slate-200 feature-card">
+                    <h4 class="font-bold text-slate-900 mb-2 text-lg uppercase tracking-tight">Compliance Ready</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed">Detailed audit trails and logging for enterprise safety and internal security requirements.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Capabilities -->
+    <section id="capabilities" class="py-32 px-6 bg-slate-50">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl font-extrabold text-center mb-20 text-slate-900 uppercase tracking-tight">Intelligence Modules</h2>
+            
+            <div class="grid lg:grid-cols-2 gap-10">
+                <!-- Industrial -->
+                <div class="bg-white p-10 rounded-2xl border border-slate-200 feature-card group">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="w-12 h-12 bg-slate-900 text-white rounded-xl flex items-center justify-center group-hover:bg-blue-600 transition-all">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-extrabold text-slate-900 uppercase tracking-tighter">Warehouse & Industrial</h3>
+                            <p class="text-xs font-bold text-blue-600 uppercase tracking-widest mt-1">Operational Integrity</p>
+                        </div>
+                    </div>
+                    <ul class="grid sm:grid-cols-2 gap-4">
+                        <li class="p-4 bg-slate-50 rounded-lg flex items-center gap-3 text-slate-700 font-bold text-xs uppercase tracking-tight">
+                            <div class="w-1.5 h-1.5 rounded-full bg-blue-500"></div> Attendance Verification
+                        </li>
+                        <li class="p-4 bg-slate-50 rounded-lg flex items-center gap-3 text-slate-700 font-bold text-xs uppercase tracking-tight">
+                            <div class="w-1.5 h-1.5 rounded-full bg-blue-500"></div> Restricted Area Alerts
+                        </li>
+                        <li class="p-4 bg-slate-50 rounded-lg flex items-center gap-3 text-slate-700 font-bold text-xs uppercase tracking-tight">
+                            <div class="w-1.5 h-1.5 rounded-full bg-blue-500"></div> Unauthorized Entry
+                        </li>
+                        <li class="p-4 bg-slate-50 rounded-lg flex items-center gap-3 text-slate-700 font-bold text-xs uppercase tracking-tight">
+                            <div class="w-1.5 h-1.5 rounded-full bg-blue-500"></div> Activity Heatmaps
+                        </li>
+                        <li class="p-4 bg-slate-50 rounded-lg flex items-center gap-3 text-slate-700 font-bold text-xs uppercase tracking-tight">
+                            <div class="w-1.5 h-1.5 rounded-full bg-blue-500"></div> Employee Entry/Exit Logs
+                        </li>
+                        <li class="p-4 bg-slate-50 rounded-lg flex items-center gap-3 text-slate-700 font-bold text-xs uppercase tracking-tight">
+                            <div class="w-1.5 h-1.5 rounded-full bg-blue-500"></div> Safety Compliance Audit
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Retail -->
+                <div class="bg-white p-10 rounded-2xl border border-slate-200 feature-card group">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="w-12 h-12 bg-slate-900 text-white rounded-xl flex items-center justify-center group-hover:bg-blue-600 transition-all">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-extrabold text-slate-900 uppercase tracking-tighter">Premium Retail</h3>
+                            <p class="text-xs font-bold text-blue-600 uppercase tracking-widest mt-1">High-Value Surveillance</p>
+                        </div>
+                    </div>
+                    <ul class="grid sm:grid-cols-2 gap-4">
+                        <li class="p-4 bg-slate-50 rounded-lg flex items-center gap-3 text-slate-700 font-bold text-xs uppercase tracking-tight">
+                            <div class="w-1.5 h-1.5 rounded-full bg-blue-500"></div> Premium Section Monitoring
+                        </li>
+                        <li class="p-4 bg-slate-50 rounded-lg flex items-center gap-3 text-slate-700 font-bold text-xs uppercase tracking-tight">
+                            <div class="w-1.5 h-1.5 rounded-full bg-blue-500"></div> Anomaly Pattern Detection
+                        </li>
+                        <li class="p-4 bg-slate-50 rounded-lg flex items-center gap-3 text-slate-700 font-bold text-xs uppercase tracking-tight">
+                            <div class="w-1.5 h-1.5 rounded-full bg-blue-500"></div> After-Hours Presence
+                        </li>
+                        <li class="p-4 bg-slate-50 rounded-lg flex items-center gap-3 text-slate-700 font-bold text-xs uppercase tracking-tight">
+                            <div class="w-1.5 h-1.5 rounded-full bg-blue-500"></div> Traffic Flow Patterns
+                        </li>
+                        <li class="p-4 bg-slate-50 rounded-lg flex items-center gap-3 text-slate-700 font-bold text-xs uppercase tracking-tight">
+                            <div class="w-1.5 h-1.5 rounded-full bg-blue-500"></div> Display Interaction Log
+                        </li>
+                        <li class="p-4 bg-slate-50 rounded-lg flex items-center gap-3 text-slate-700 font-bold text-xs uppercase tracking-tight">
+                            <div class="w-1.5 h-1.5 rounded-full bg-blue-500"></div> Incident Detection Support
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architecture Section -->
+    <section id="requirements" class="py-32 px-6 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-20 items-center">
+                <div>
+                    <span class="text-blue-500 font-bold tracking-[0.3em] uppercase text-xs mb-4 block">The Stack</span>
+                    <h2 class="text-5xl font-extrabold mb-8 tracking-tighter uppercase">Enterprise Grade Infrastructure</h2>
+                    <p class="text-lg text-slate-400 mb-12">ZoneGuard AI requires a high-performance local environment to maintain its commitment to zero-cloud latency and maximum data privacy.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="p-6 bg-white/5 border border-white/10 rounded-xl industrial-border">
+                            <h4 class="font-bold text-lg mb-2 uppercase tracking-tight">IP Integration</h4>
+                            <p class="text-sm text-slate-400">Universal support for RTSP and ONVIF compatible IP cameras. 1080p @ 15FPS minimum required.</p>
+                        </div>
+                        <div class="p-6 bg-white/5 border border-white/10 rounded-xl industrial-border">
+                            <h4 class="font-bold text-lg mb-2 uppercase tracking-tight">Local Compute</h4>
+                            <p class="text-sm text-slate-400">Processing must occur on-premise. No footage ever exits the facility firewall.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800 p-10 rounded-3xl border border-slate-700 shadow-2xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 mono text-[8px] text-slate-500 uppercase">System_Requirements_Check</div>
+                    <h3 class="text-xl font-bold mb-8 flex items-center gap-3 uppercase tracking-tighter">
+                        Min. Technical Specs
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center py-4 border-b border-slate-700">
+                            <span class="text-slate-400 font-bold text-xs uppercase">Compute</span>
+                            <span class="mono text-blue-400">NVIDIA RTX 3060+</span>
+                        </div>
+                        <div class="flex justify-between items-center py-4 border-b border-slate-700">
+                            <span class="text-slate-400 font-bold text-xs uppercase">Processor</span>
+                            <span class="mono text-blue-400">Intel i7 (10th Gen+)</span>
+                        </div>
+                        <div class="flex justify-between items-center py-4 border-b border-slate-700">
+                            <span class="text-slate-400 font-bold text-xs uppercase">Memory</span>
+                            <span class="mono text-blue-400">32GB DDR4/DDR5</span>
+                        </div>
+                        <div class="flex justify-between items-center py-4">
+                            <span class="text-slate-400 font-bold text-xs uppercase">OS</span>
+                            <span class="mono text-blue-400">Win 11 Pro / Ubuntu 22.04</span>
+                        </div>
+                    </div>
+                    <div class="mt-8 p-4 bg-blue-500/10 rounded-lg text-center border border-blue-500/20">
+                        <p class="text-[10px] text-blue-400 font-black uppercase tracking-[0.2em]">Hardware Provided by Client</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Governance Section (License Clause) -->
+    <section id="governance" class="py-32 px-6 bg-slate-50">
+        <div class="max-w-5xl mx-auto">
+            <div class="bg-white border border-slate-200 shadow-xl rounded-3xl overflow-hidden">
+                <div class="bg-slate-900 p-8 flex justify-between items-center">
+                    <div>
+                        <h2 class="text-2xl font-black text-white uppercase tracking-tighter">DATA RESPONSIBILITY & PRIVACY CLAUSE</h2>
+                        <p class="text-blue-400 text-[10px] font-bold tracking-widest uppercase mt-1">For Inclusion in License Agreement</p>
+                    </div>
+                    <div class="hidden sm:block text-right">
+                        <span class="mono text-[10px] text-slate-500">REF_ID: ZG-LA-2024-V2</span>
+                    </div>
+                </div>
+                
+                <div class="p-10 md:p-16">
+                    <div class="grid md:grid-cols-12 gap-12">
+                        <div class="md:col-span-4 hidden md:block space-y-2">
+                            <div class="p-4 bg-slate-50 border-l-4 border-blue-600 rounded-r-lg">
+                                <span class="mono text-[10px] font-bold text-slate-400">SECTION 01-04</span>
+                                <p class="text-sm font-black text-slate-900 uppercase mt-1">Role & Responsibility</p>
+                            </div>
+                            <div class="p-4 hover:bg-slate-50 border-l-4 border-transparent transition-all rounded-r-lg">
+                                <span class="mono text-[10px] font-bold text-slate-400">SECTION 05-08</span>
+                                <p class="text-sm font-black text-slate-900 uppercase mt-1">Data & Liability</p>
+                            </div>
+                        </div>
+
+                        <!-- Clause Content -->
+                        <div class="md:col-span-8 text-slate-600 text-sm leading-relaxed">
+                            <div class="clause-item">
+                                <h4 class="text-slate-900 font-black mb-3 uppercase tracking-tight flex items-center gap-2">
+                                    <span class="text-blue-600">1.</span> Role of the Parties
+                                </h4>
+                                <p>The Licensee (Client) shall act as the <strong>Data Controller</strong> with respect to all video recordings, biometric data (if applicable), logs, and analytics outputs generated within its premises. ZoneGuard AI (Licensor) shall act solely as a <strong>Technology Provider and Software Licensor</strong>, and shall not act as a data controller or joint controller.</p>
+                            </div>
+
+                            <div class="clause-item">
+                                <h4 class="text-slate-900 font-black mb-3 uppercase tracking-tight flex items-center gap-2">
+                                    <span class="text-blue-600">2.</span> On-Premise Processing
+                                </h4>
+                                <p>All video data, metadata, analytics results, and system logs are processed and stored exclusively on the Licensee’s on-premise infrastructure. The Licensor:</p>
+                                <ul class="mt-2 space-y-1 font-bold text-slate-800 italic">
+                                    <li>• Does not collect video feeds</li>
+                                    <li>• Does not store biometric data</li>
+                                    <li>• Does not host data in the cloud</li>
+                                    <li>• Does not access client data unless authorized for troubleshooting</li>
+                                </ul>
+                            </div>
+
+                            <div class="clause-item">
+                                <h4 class="text-slate-900 font-black mb-3 uppercase tracking-tight flex items-center gap-2">
+                                    <span class="text-blue-600">3.</span> Client Compliance Responsibility
+                                </h4>
+                                <p>The Licensee shall be solely responsible for compliance with all applicable data protection, labor, and surveillance laws; obtaining necessary consents; displaying surveillance notices; and establishing internal data governance policies.</p>
+                            </div>
+
+                            <div class="clause-item">
+                                <h4 class="text-slate-900 font-black mb-3 uppercase tracking-tight flex items-center gap-2">
+                                    <span class="text-blue-600">4.</span> Data Retention & Deletion
+                                </h4>
+                                <p>The software includes configurable data retention settings. The Licensee is solely responsible for setting appropriate retention duration and ensuring timely deletion in accordance with applicable laws.</p>
+                            </div>
+
+                            <div class="clause-item">
+                                <h4 class="text-slate-900 font-black mb-3 uppercase tracking-tight flex items-center gap-2">
+                                    <span class="text-blue-600">5.</span> Biometric & Sensitive Data
+                                </h4>
+                                <p>Where biometric features are enabled, the Licensee confirms it has obtained all necessary lawful basis and consent required under applicable law. All biometric processing remains confined to Licensee-controlled infrastructure.</p>
+                            </div>
+
+                            <div class="clause-item">
+                                <h4 class="text-slate-900 font-black mb-3 uppercase tracking-tight flex items-center gap-2">
+                                    <span class="text-blue-600">6.</span> Security & Infrastructure
+                                </h4>
+                                <p>The Licensee is responsible for securing physical access to servers, maintaining network security, and managing system credentials. The Licensor shall not be liable for breaches resulting from client-side failures.</p>
+                            </div>
+
+                            <div class="clause-item">
+                                <h4 class="text-slate-900 font-black mb-3 uppercase tracking-tight flex items-center gap-2">
+                                    <span class="text-blue-600">7.</span> No Surveillance Operations
+                                </h4>
+                                <p>ZoneGuard AI provides <strong>analytics software only</strong>. The Licensor does not provide monitoring services, supervise camera feeds, or guarantee prevention of theft. Operational decisions remain the responsibility of the Licensee.</p>
+                            </div>
+
+                            <div class="clause-item">
+                                <h4 class="text-slate-900 font-black mb-3 uppercase tracking-tight flex items-center gap-2">
+                                    <span class="text-blue-600">8.</span> Limitation of Liability
+                                </h4>
+                                <p>To the maximum extent permitted by law, the Licensor shall not be liable for employee disputes, allegations of unlawful monitoring, or operational actions taken by the Licensee. The software is a <strong>decision-support tool</strong> and not a security guarantee mechanism.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pilot Program CTA -->
+    <section id="pilot" class="py-32 px-6 bg-white">
+        <div class="max-w-5xl mx-auto rounded-[3rem] bg-slate-950 p-16 text-center text-white shadow-2xl relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
+            <div class="relative z-10">
+                <span class="text-blue-500 font-bold tracking-[0.5em] uppercase text-xs mb-6 block">Limited Opportunity</span>
+                <h2 class="text-5xl font-extrabold mb-6 tracking-tight uppercase">Pilot Deployment Program</h2>
+                <p class="text-xl text-slate-400 mb-10 max-w-2xl mx-auto leading-relaxed">
+                    ZoneGuard AI is accepting limited pilot installations for select industrial sites, warehouses, and luxury showrooms. 
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="openModal()" class="px-10 py-5 bg-blue-600 text-white rounded-xl font-black text-lg hover:bg-blue-500 transition-all uppercase tracking-widest shadow-xl shadow-blue-900/40">
+                        Request evaluation
+                    </button>
+                    <div class="flex items-center justify-center px-6 text-[10px] font-black uppercase tracking-widest text-slate-500 border border-slate-800 rounded-xl">
+                        60-Day Eval Period
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-20 px-6 bg-slate-950 text-slate-500 border-t border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-12 mb-20">
+                <div class="col-span-2">
+                    <div class="flex items-center gap-2 mb-6 text-white">
+                        <div class="w-6 h-6 bg-blue-600 rounded"></div>
+                        <span class="text-xl font-black tracking-tighter uppercase">ZoneGuard AI</span>
+                    </div>
+                    <p class="max-w-sm text-sm leading-relaxed mb-8 italic">
+                        "Your eyes on the floor when you're in the office." Secure on-premise industrial safety intelligence.
+                    </p>
+                </div>
+                <div>
+                    <h5 class="text-white font-bold mb-6 text-xs uppercase tracking-[0.3em]">Resources</h5>
+                    <ul class="space-y-4 text-xs font-bold uppercase tracking-widest">
+                        <li><a href="#" class="hover:text-blue-500 transition-colors">Tech Documentation</a></li>
+                        <li><a href="#" class="hover:text-blue-500 transition-colors">Security Audit</a></li>
+                        <li><a href="#" class="hover:text-blue-500 transition-colors">Hardware Guide</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-white font-bold mb-6 text-xs uppercase tracking-[0.3em]">Compliance</h5>
+                    <ul class="space-y-4 text-xs font-bold uppercase tracking-widest">
+                        <li><a href="#" class="hover:text-blue-500 transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-blue-500 transition-colors">Data Residency</a></li>
+                        <li><a href="#" class="hover:text-blue-500 transition-colors">Service Terms</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="text-[10px] font-black tracking-[0.4em] uppercase opacity-40">Confidential Pilot Program</div>
+                <div class="text-[10px] mono opacity-40">© 2024 ZONEGUARD AI. ALL RIGHTS RESERVED.</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const modal = document.getElementById('contactModal');
+        const modalContent = modal.querySelector('.transform');
+
+        function openModal() {
+            modal.classList.add('active');
+            setTimeout(() => {
+                modalContent.classList.remove('scale-95', 'opacity-0');
+                modalContent.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            modalContent.classList.remove('scale-100', 'opacity-100');
+            modalContent.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.remove('active');
+            }, 300);
+        }
+
+        // Close on clicking outside the content
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+    </script>
+
+</body>
+</html>
